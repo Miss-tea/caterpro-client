@@ -1,0 +1,4 @@
+"use client";
+import { useEffect,useState } from "react";
+import { api } from "@/lib/api";
+export default function AdminTransactions(){const [items,setItems]=useState<any[]>([]);useEffect(()=>{api("/api/admin/transactions",{},true).then(setItems).catch(()=>setItems([]));},[]);return <main className="p-6"><h1 className="text-4xl font-bold">Transactions</h1><div className="mt-6 overflow-x-auto"><table className="w-full min-w-[600px] bg-white"><thead><tr>{["Transaction","Amount","Status","Date"].map(x=><th key={x} className="p-3 text-left">{x}</th>)}</tr></thead><tbody>{items.map(t=><tr key={t._id} className="border-t"><td className="p-3">{t.tranId}</td><td className="p-3">BDT {t.amount||0}</td><td className="p-3">{t.status}</td><td className="p-3">{t.createdAt?new Date(t.createdAt).toLocaleDateString():""}</td></tr>)}</tbody></table></div></main>}

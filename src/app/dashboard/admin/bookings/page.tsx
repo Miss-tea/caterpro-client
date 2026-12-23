@@ -1,0 +1,4 @@
+"use client";
+import { useEffect,useState } from "react";
+import { api } from "@/lib/api";
+export default function AdminBookings(){const [items,setItems]=useState<any[]>([]);useEffect(()=>{api("/api/admin/bookings",{},true).then(setItems).catch(()=>setItems([]));},[]);return <main className="p-6"><h1 className="text-4xl font-bold">All bookings</h1><div className="mt-6 overflow-x-auto"><table className="w-full min-w-[700px] bg-white"><thead><tr>{["Customer","Event","Date","Status","Total"].map(x=><th key={x} className="p-3 text-left">{x}</th>)}</tr></thead><tbody>{items.map(b=><tr key={b._id} className="border-t"><td className="p-3">{b.customerName}</td><td className="p-3">{b.eventType}</td><td className="p-3">{new Date(b.eventDate).toLocaleDateString()}</td><td className="p-3">{b.status}</td><td className="p-3">BDT {b.totalAmount}</td></tr>)}</tbody></table></div></main>}

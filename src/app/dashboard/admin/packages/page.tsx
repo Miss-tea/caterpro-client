@@ -1,0 +1,4 @@
+"use client";
+import { useEffect,useState } from "react";
+import { api } from "@/lib/api";
+export default function AdminPackages(){const [items,setItems]=useState<any[]>([]);useEffect(()=>{api("/api/admin/packages",{},true).then(setItems).catch(()=>setItems([]));},[]);return <main className="p-6"><h1 className="text-4xl font-bold">All packages</h1><div className="mt-6 overflow-x-auto"><table className="w-full min-w-[600px] bg-white"><thead><tr>{["Name","Category","Price","Manager"].map(x=><th key={x} className="p-3 text-left">{x}</th>)}</tr></thead><tbody>{items.map(p=><tr key={p._id} className="border-t"><td className="p-3">{p.name}</td><td className="p-3">{p.category}</td><td className="p-3">{p.pricePerPerson}</td><td className="p-3">{p.managerId}</td></tr>)}</tbody></table></div></main>}
