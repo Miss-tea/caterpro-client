@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import ReviewForm from "@/components/ReviewForm";
 
 export default function BookingDetail({ params }: { params: Promise<{ id: string }> }) {
   const [b, setB] = useState<any>(null);
@@ -34,6 +35,7 @@ export default function BookingDetail({ params }: { params: Promise<{ id: string
       {b.status === "completed" && b.paymentStatus !== "paid" && (
         <button onClick={pay} className="btn-primary mt-6">Pay BDT {b.totalAmount}</button>
       )}
+      {b.status === "completed" && <ReviewForm bookingId={id} />}
     </main>
   );
 }
