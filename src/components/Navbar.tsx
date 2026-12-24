@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, UtensilsCrossed } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import NotificationBell from "@/components/NotificationBell";
 
 const links = [["Home", "/"], ["Catering Services", "/packages"], ["About Us", "/about"], ["Contact", "/contact"]];
 
@@ -22,6 +23,7 @@ export default function Navbar() {
           {links.map(([name, href]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)} className="hover:text-turmeric">{name}</Link>
           ))}
+          {session && <NotificationBell />}
           {session ? (
             <details className="relative">
               <summary className="cursor-pointer list-none">
