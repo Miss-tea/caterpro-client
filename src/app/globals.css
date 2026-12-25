@@ -1,24 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --font-bricolage: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-  --font-hanken: "Segoe UI", Arial, sans-serif;
-  --font-spline: "Courier New", monospace;
-}
-
 @theme inline {
-  --color-enamel: #0F5C52;
-  --color-turmeric: #F2B705;
-  --color-chili: #B92D1B;
-  --color-steel: #EDF1EF;
-  --color-ink: #14211E;
-  --font-display: var(--font-bricolage);
-  --font-body: var(--font-hanken);
-  --font-mono: var(--font-spline);
+  --color-enamel: #3A0F3F;   /* aubergine night */
+  --color-turmeric: #FFB000; /* marigold */
+  --color-chili: #C8165A;    /* sindoor pink */
+  --color-leaf: #1F6B45;     /* banana leaf */
+  --color-steel: #F6F1F8;    /* jasmine */
+  --color-ink: #22102A;
+  --font-display: var(--font-rozha);
+  --font-body: var(--font-anek);
+  --font-mono: var(--font-anek);
 }
 
-body { background: var(--color-steel); color: var(--color-ink); font-family: var(--font-body); }
-h1, h2, h3 { font-family: var(--font-display); }
+body { background: var(--color-steel); color: var(--color-ink); font-family: var(--font-body); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.005em; }
+h1.font-bold, h2.font-bold, h3.font-bold { font-weight: 400; }
+:focus-visible { outline: 3px solid var(--color-chili); outline-offset: 2px; }
 
 @utility btn { @apply inline-block rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5; }
-@utility btn-primary { @apply btn bg-enamel text-white; }
+@utility btn-primary { @apply btn bg-enamel text-white shadow-[0_4px_0_var(--color-turmeric)]; }
+
+/* Striped, scalloped edge of a wedding tent */
+.awning {
+  height: 22px;
+  background: repeating-linear-gradient(90deg, var(--color-chili) 0 32px, var(--color-turmeric) 32px 64px);
+  -webkit-mask: radial-gradient(16px at 16px 6px, #000 98%, #0000) 0 0 / 32px 100% repeat-x;
+  mask: radial-gradient(16px at 16px 6px, #000 98%, #0000) 0 0 / 32px 100% repeat-x;
+}
+
+.strand { transform-origin: top center; animation: sway 5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .strand { animation: none; } }

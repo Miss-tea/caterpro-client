@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeastLeaf from "@/components/FeastLeaf";
 
 async function getPackage(id: string) {
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/packages/${id}`, { cache: "no-store" });
@@ -27,7 +28,10 @@ export default async function PackageDetail({ params }: { params: Promise<{ id: 
           </div>
         </section>
       )}
-      <section className="mt-12"><h2 className="text-3xl font-bold">Menu</h2><div className="mt-6 grid gap-4 md:grid-cols-2">{pack.menu?.map((item: {name:string; image?:string; description?:string; foodCategory:string}, n:number)=><article key={n} className="rounded-2xl bg-white p-5"><span className="text-sm text-enamel">{item.foodCategory}</span><h3 className="text-xl font-bold">{item.name}</h3><p>{item.description}</p></article>)}</div></section>
+      <section className="mt-12">
+        <h2 className="text-4xl">Your feast, served</h2>
+        <FeastLeaf menu={pack.menu || []} />
+      </section>
     </main>
   );
 }

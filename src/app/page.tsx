@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Garland from "@/components/home/Garland";
 import { HeroPlanner, Featured } from "@/components/home/HomePackages";
 import Categories from "@/components/home/Categories";
 import WhyUs from "@/components/home/WhyUs";
@@ -6,12 +7,15 @@ import Testimonials from "@/components/home/Testimonials";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-6xl p-4">
-      <section className="grid items-center gap-10 py-12 lg:grid-cols-2">
+    <main>
+      <div className="awning" />
+      <Garland />
+      <div className="mx-auto max-w-6xl p-4">
+      <section className="grid items-center gap-10 pb-12 pt-6 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h1 className="text-5xl font-bold">Set the table before you book it.</h1>
-          <p className="my-6 text-lg">Choose a package, slide your guest count and see the full price.</p>
-          <div className="flex flex-wrap gap-3">
+          <h1 className="text-6xl leading-[1.05] sm:text-7xl">Set the table before you book it.</h1>
+          <p className="my-6 max-w-md text-xl">Seat your guests, pick a menu and see the full price before you send a request.</p>
+          <div className="flex flex-wrap gap-4">
             <Link href="/packages" className="btn-primary">Explore Catering Services</Link>
             <Link href="/contact" className="btn border-2 border-enamel">Become a Catering Partner</Link>
           </div>
@@ -31,6 +35,7 @@ export default function Home() {
       <WhyUs />
       <Testimonials />
       <section className="my-12 rounded-3xl bg-turmeric p-8 text-ink"><h2 className="text-3xl font-bold">Own a catering business?</h2><p className="mt-2">Join CaterPro and reach customers planning their next event.</p><Link href="/contact" className="btn-primary mt-5">Become a Partner</Link></section>
+      </div>
     </main>
   );
 }
