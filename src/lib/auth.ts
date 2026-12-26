@@ -8,6 +8,7 @@ import dns from "node:dns";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const client = new MongoClient(process.env.MONGODB_URI!);
+client.on("topologyClosed", () => { (client as any).topology = undefined; });
 
 export const auth = betterAuth({
   database: mongodbAdapter(client.db(process.env.DB_NAME), { client }),
