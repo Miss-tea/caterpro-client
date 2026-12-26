@@ -2,7 +2,7 @@
 
 Catering service platform: browse packages, request bookings and pay after the event is completed.
 
-**Live URL:** add after deployment
+**Live URL:** https://caterpro-client-iona.vercel.app
 
 ## Key features
 - Email/password and Google login (Better Auth), with customer, manager and admin roles
