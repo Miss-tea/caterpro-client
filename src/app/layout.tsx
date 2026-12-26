@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatWaiter from "@/components/ChatWaiter";
 import "./globals.css";
+import "./hover.css";
 
 const display = Rozha_One({ weight: "400", subsets: ["latin"], variable: "--font-rozha" });
 const body = Anek_Latin({ subsets: ["latin"], variable: "--font-anek" });
